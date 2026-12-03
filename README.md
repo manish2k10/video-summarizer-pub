@@ -1,14 +1,14 @@
-# Markets Summarizer for Windows
+# Video Summarizer for Windows
 
-Keep up with market news without watching every clip. Markets Summarizer checks
-a selected video channel for new uploads, turns available transcripts into
-short summaries and key points, and keeps a searchable archive on your PC.
-The default source is **Bloomberg Markets**.
+Video Summarizer checks a selected video channel for new uploads, turns
+available transcripts into short summaries and key points, and keeps a
+searchable archive on your PC. **Bloomberg Markets** is the default example
+source, and the built-in categories are tuned for market news.
 
 ## What you need
 
 - A **64-bit Windows PC** with an internet connection and a folder you can write to.
-- **`MarketsSummarizer.exe`** from [Releases](https://github.com/manish2k10/video-summarizer-pub/releases).
+- **`VideoSummarizer.exe`** from [Releases](https://github.com/manish2k10/video-summarizer-pub/releases).
   If Releases is empty, a public build hasn’t been posted yet.
 - Your own [OpenRouter API key](https://openrouter.ai/keys) with access to the models you use
   and enough OpenRouter credit for paid requests.
@@ -18,8 +18,8 @@ The EXE includes its runtime. You can run it directly without installing Python.
 ## First run
 
 1. If your download came in a ZIP, extract it first. Put the EXE in a folder you
-   plan to keep, such as `Documents\Markets Summarizer`.
-2. Double-click **`MarketsSummarizer.exe`**. Open **Settings** and paste your key
+   plan to keep, such as `Documents\Video Summarizer`.
+2. Double-click **`VideoSummarizer.exe`**. Open **Settings** and paste your key
    into **OpenRouter API key**.
 3. Leave **Server address** blank to collect summaries on this PC. Keep the
    default source and models for your first run.
@@ -58,9 +58,19 @@ long-transcript field blank uses the short-transcript model for every video.
 | The API key is rejected | Check that you copied the full key from [OpenRouter](https://openrouter.ai/keys). |
 | OpenRouter reports no usable endpoint | Check whether your account can use the configured model. If you changed the models, try **Reset models** and save. |
 | No summaries appear | Check the status bar and try **Refresh now**. Some videos have no captions, and temporary source limits can delay fetching. |
-| The window disappeared | Look for Markets Summarizer in the system tray, including the hidden-icons menu. |
+| The window disappeared | Look for Video Summarizer in the system tray, including the hidden-icons menu. |
 
 The EXE keeps settings, the archive, daily Markdown digests, and logs in its
-folder. To update, quit from the tray and replace the EXE in that same folder.
-Keep `.env` private because it stores your API key. The app sends video titles
-and transcript text to OpenRouter to generate summaries.
+folder. To update from an older build, quit from the tray and put the new EXE
+in that same folder. Open **Settings** and click **Save** again if you use
+**Start automatically when Windows starts**, so the launcher uses the new
+filename. Keep `.env` private because it stores your API key. The app sends
+video titles and transcript text to OpenRouter to generate summaries.
+
+## Third-party names
+
+Video Summarizer is an independent project. OpenRouter provides model access,
+YouTube hosts the supported channels, and Bloomberg is the default example
+source. The project is not affiliated with, sponsored by, or endorsed by
+OpenRouter, Bloomberg, or YouTube. Third-party names and marks belong to their
+respective owners.
