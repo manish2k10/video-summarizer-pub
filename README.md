@@ -8,8 +8,9 @@ source, and the built-in categories are tuned for market news.
 ## What you need
 
 - A **64-bit Windows PC** with an internet connection and a folder you can write to.
-- **`VideoSummarizer.exe`** from [Releases](https://github.com/manish2k10/video-summarizer-pub/releases).
-  If Releases is empty, a public build hasn’t been posted yet.
+- **`VideoSummarizer-Setup.exe`** from [Releases](https://github.com/manish2k10/video-summarizer-pub/releases)
+  for a Windows installation or upgrade. Choose **`VideoSummarizer.exe`** to run
+  without installing.
 - Your own [OpenRouter API key](https://openrouter.ai/keys) with access to the models you use
   and enough OpenRouter credit for paid requests.
 
@@ -17,9 +18,9 @@ The EXE includes its runtime. You can run it directly without installing Python.
 
 ## First run
 
-1. If your download came in a ZIP, extract it first. Put the EXE in a folder you
-   plan to keep, such as `Documents\Video Summarizer`.
-2. Double-click **`VideoSummarizer.exe`**. Open **Settings** and paste your key
+1. Run **`VideoSummarizer-Setup.exe`** and launch Video Summarizer from the Start
+   menu. If you downloaded the standalone EXE, double-click it to launch it.
+2. Open **Settings** and paste your key
    into **OpenRouter API key**.
 3. Leave **Server address** blank to collect summaries on this PC. Keep the
    default source and models for your first run.
@@ -60,12 +61,21 @@ long-transcript field blank uses the short-transcript model for every video.
 | No summaries appear | Check the status bar and try **Refresh now**. Some videos have no captions, and temporary source limits can delay fetching. |
 | The window disappeared | Look for Video Summarizer in the system tray, including the hidden-icons menu. |
 
-The EXE keeps settings, the archive, daily Markdown digests, and logs in its
-folder. To update from an older build, quit from the tray and put the new EXE
-in that same folder. Open **Settings** and click **Save** again if you use
-**Start automatically when Windows starts**, so the launcher uses the new
-filename. Keep `.env` private because it stores your API key. The app sends
-video titles and transcript text to OpenRouter to generate summaries.
+## Upgrading and keeping your archive
+
+Quit Video Summarizer from its system tray icon and run the latest
+**`VideoSummarizer-Setup.exe`**. Setup updates the existing installation in
+place. On first launch, the app imports the older archive and settings and
+leaves the original files in place.
+
+From Setup version 1.3.0 onward, the installer and standalone EXE in the same
+release use `%LOCALAPPDATA%\VideoSummarizer` for settings, the archive, daily
+Markdown digests, and logs. If an older standalone copy stored summaries in a
+separate folder, set `VIDEO_SUMMARIZER_LEGACY_DIR` to that folder before
+launching the new EXE to import its archive.
+
+Keep `.env` private because it stores your API key. The app sends video titles
+and transcript text to OpenRouter to generate summaries.
 
 ## Third-party names
 
